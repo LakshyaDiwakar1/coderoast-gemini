@@ -9,34 +9,133 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Animated code-symbol & grid SVG background + subtle hover effects
 st.markdown(
     """
     <style>
-    @keyframes driftCodeBg {
+    @keyframes panBackground {
         0% { background-position: 0px 0px, 0% 50%; }
-        50% { background-position: 120px 80px, 100% 50%; }
-        100% { background-position: 240px 160px, 0% 50%; }
+        50% { background-position: 160px 110px, 100% 50%; }
+        100% { background-position: 320px 220px, 0% 50%; }
     }
 
+    @keyframes scanSweep {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(260%); }
+    }
+
+    @keyframes pulseDot {
+        0%, 100% { transform: scale(0.85); opacity: 0.45; }
+        50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* Hide Streamlit's top header bar (GitHub icon, fork, menu, toolbar) */
+    header[data-testid="stHeader"],
+    [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
+    #MainMenu,
+    footer {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+    }
+
+    /* Animated code-editor & circuit background image */
     .stApp {
-        background-color: #F8FAFC;
+        background-color: #EEF2FF;
         background-image:
-            url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='240' height='160' viewBox='0 0 240 160'%3E%3Cg fill='none' stroke='%234F46E5' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M0 80H240M120 0V160'/%3E%3C/g%3E%3Cg fill='%234F46E5' fill-opacity='0.14' font-family='monospace' font-size='14'%3E%3Ctext x='18' y='34'%3E%7B %7D%3C/text%3E%3Ctext x='138' y='46'%3E&lt;/&gt;%3C/text%3E%3Ctext x='46' y='118'%3Eif (err)%3C/text%3E%3Ctext x='152' y='132'%3Efix()%3B%3C/text%3E%3C/g%3E%3C/svg%3E"),
-            linear-gradient(120deg, rgba(248, 250, 252, 0.92), rgba(224, 231, 255, 0.55), rgba(248, 250, 252, 0.92));
-        background-size: 240px 160px, 220% 220%;
-        animation: driftCodeBg 22s linear infinite;
+            url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='320' height='220' viewBox='0 0 320 220'%3E%3Cg fill='none' stroke='%234F46E5' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cpath d='M0 55H320M0 110H320M0 165H320M80 0V220M160 0V220M240 0V220'/%3E%3Crect x='18' y='16' width='120' height='74' rx='8' fill='%23FFFFFF' fill-opacity='0.45'/%3E%3Ccircle cx='30' cy='28' r='3' fill='%23EF4444'/%3E%3Ccircle cx='40' cy='28' r='3' fill='%23F59E0B'/%3E%3Ccircle cx='50' cy='28' r='3' fill='%2310B981'/%3E%3C/g%3E%3Cg fill='%23312E81' fill-opacity='0.28' font-family='monospace' font-size='13' font-weight='600'%3E%3Ctext x='28' y='54'%3Edef fix(bug):%3C/text%3E%3Ctext x='28' y='74'%3E  return ok%3C/text%3E%3Ctext x='176' y='44'%3ESELECT * FROM%3C/text%3E%3Ctext x='176' y='64'%3Elogs WHERE err%3C/text%3E%3Ctext x='26' y='142'%3E%7B status: 200 %7D%3C/text%3E%3Ctext x='174' y='152'%3Eint main() %7B%7D%3C/text%3E%3Ctext x='92' y='198'%3E&lt;/&gt; debug()%3C/text%3E%3C/g%3E%3C/svg%3E"),
+            linear-gradient(135deg, rgba(224, 231, 255, 0.72), rgba(248, 250, 252, 0.78), rgba(219, 234, 254, 0.72));
+        background-size: 320px 220px, 220% 220%;
+        background-repeat: repeat, no-repeat;
+        animation: panBackground 20s linear infinite;
     }
 
     .block-container {
-        background: rgba(255, 255, 255, 0.86);
-        backdrop-filter: blur(6px);
-        border: 1px solid #E2E8F0;
+        background: rgba(255, 255, 255, 0.90);
+        backdrop-filter: blur(8px);
+        border: 1px solid #CBD5E1;
         border-radius: 16px;
-        padding: 2rem 2rem 1.75rem 2rem;
-        margin-top: 1.5rem;
+        padding: 1.5rem 1.8rem 1.6rem 1.8rem;
+        margin-top: 1.25rem;
         margin-bottom: 1.5rem;
-        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.10);
+    }
+
+    .lang-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.48rem 0.75rem;
+        background: #F8FAFC;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        font-weight: 600;
+        color: #0F172A;
+        font-size: 0.92rem;
+        transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lang-badge:hover {
+        transform: translateY(-2px);
+        border-color: #4F46E5;
+    }
+
+    .lang-badge img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+    }
+
+    .analyze-stage {
+        background: #0F172A;
+        color: #F8FAFC;
+        border: 1px solid #4F46E5;
+        border-radius: 14px;
+        padding: 1.35rem 1.5rem;
+        margin: 0.9rem 0;
+        text-align: center;
+        box-shadow: 0 12px 28px rgba(79, 70, 229, 0.25);
+    }
+
+    .analyze-dots {
+        display: inline-flex;
+        gap: 0.5rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .analyze-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #38BDF8;
+        animation: pulseDot 1.1s ease-in-out infinite;
+    }
+
+    .analyze-dots span:nth-child(2) {
+        background: #818CF8;
+        animation-delay: 0.18s;
+    }
+
+    .analyze-dots span:nth-child(3) {
+        background: #F472B6;
+        animation-delay: 0.36s;
+    }
+
+    .analyze-track {
+        width: 100%;
+        height: 7px;
+        background: #1E293B;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 0.75rem;
+    }
+
+    .analyze-bar {
+        width: 38%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #38BDF8, #6366F1, #EC4899);
+        animation: scanSweep 1.25s ease-in-out infinite;
     }
 
     button {
@@ -45,7 +144,7 @@ st.markdown(
 
     button:hover {
         transform: translateY(-2px) !important;
-        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.18) !important;
+        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.20) !important;
     }
 
     button[data-baseweb="tab"] {
@@ -72,15 +171,43 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-SAMPLES = {
-    "Python (loop + zero division)": """def calculate_average(numbers):
+LANGUAGES = {
+    "Python": {
+        "logo": "https://jsdelivr.net",
+        "sample": """def calculate_average(numbers):
     total = 0
     for i in range(len(numbers) + 1):
         total += numbers[i]
     return total / len(numbers)
 
 print(calculate_average([]))""",
-    "C++ (off-by-one array shift)": """#include <iostream>
+    },
+    "Java": {
+        "logo": "https://jsdelivr.net",
+        "sample": """public class Main {
+    public static void main(String[] args) {
+        String name = null;
+        if (name == "admin") {
+            System.out.println(name.length());
+        }
+    }
+}""",
+    },
+    "C": {
+        "logo": "https://jsdelivr.net",
+        "sample": """#include <stdio.h>
+
+int main() {
+    int nums[3] = {10, 20, 30};
+    for (int i = 0; i <= 3; i++) {
+        printf("%d\\n", nums[i]);
+    }
+    return 0;
+}""",
+    },
+    "C++": {
+        "logo": "https://jsdelivr.net",
+        "sample": """#include <iostream>
 using namespace std;
 
 int main() {
@@ -91,12 +218,35 @@ int main() {
     arr[3] = 10;
     for (int i = 0; i < 4; i++) cout << arr[i] << " ";
 }""",
-    "JavaScript (async bug)": """async function getUser(id) {
+    },
+    "MySQL": {
+        "logo": "https://jsdelivr.net",
+        "sample": """SELECT department, COUNT(*)
+FROM employees
+WHERE COUNT(*) > 5
+GROUP department;""",
+    },
+    "PostgreSQL": {
+        "logo": "https://jsdelivr.net",
+        "sample": """SELECT u.name, o.total
+FROM users u
+JOIN orders o ON u.id = o.user_id
+WHERE o.status = "paid"
+LIMIT 10 OFFSET -2;""",
+    },
+    "JavaScript": {
+        "logo": "https://jsdelivr.net",
+        "sample": """async function getUser(id) {
     const res = fetch("https://example.com" + id);
     const data = res.json();
     return data.name.toUpperCase();
 }
 console.log(getUser(1));""",
+    },
+    "Other": {
+        "logo": "https://jsdelivr.net",
+        "sample": """// Paste any language (Go, Rust, PHP, TypeScript, Bash, etc.)""",
+    },
 }
 
 TONE_OPTIONS = [
@@ -105,18 +255,16 @@ TONE_OPTIONS = [
     "🤬 Gordon Ramsay",
 ]
 
+if "selected_lang" not in st.session_state:
+    st.session_state.selected_lang = "Python"
 if "code_box" not in st.session_state:
-    st.session_state.code_box = SAMPLES["Python (loop + zero division)"]
+    st.session_state.code_box = LANGUAGES["Python"]["sample"]
 
 try:
     default_key = st.secrets.get("GEMINI_API_KEY", "")
 except Exception:
     default_key = ""
 
-st.title("CodeRoast & Fixer")
-st.caption("Paste broken code or drop a terminal screenshot to get a score, roast, root-cause note, and clean fix.")
-
-# Clean top bar: tone selector + optional API key popover
 top_left, top_right = st.columns([3, 1], vertical_alignment="bottom")
 
 with top_left:
@@ -138,24 +286,38 @@ with top_right:
 
 api_key = (user_key or default_key).strip()
 
-# Native tabs for code paste and screenshot upload
 tab_code, tab_image = st.tabs(["💻 Paste Code", "🖼️ Error Screenshot"])
 
 with tab_code:
-    sample_col, load_col = st.columns([3, 1], vertical_alignment="bottom")
-    with sample_col:
-        chosen_sample = st.selectbox("Sample bug", list(SAMPLES.keys()), label_visibility="collapsed")
+    lang_col, badge_col, load_col = st.columns([2.2, 1.5, 1.1], vertical_alignment="bottom")
+
+    with lang_col:
+        chosen_lang = st.selectbox(
+            "Language",
+            list(LANGUAGES.keys()),
+            index=list(LANGUAGES.keys()).index(st.session_state.selected_lang),
+            label_visibility="collapsed",
+        )
+        st.session_state.selected_lang = chosen_lang
+
+    with badge_col:
+        logo_url = LANGUAGES[chosen_lang]["logo"]
+        st.markdown(
+            f'<div class="lang-badge"><img src="{logo_url}" alt="{chosen_lang} logo" /><span>{chosen_lang}</span></div>',
+            unsafe_allow_html=True,
+        )
+
     with load_col:
         if st.button("Load sample", use_container_width=True):
-            st.session_state.code_box = SAMPLES[chosen_sample]
+            st.session_state.code_box = LANGUAGES[chosen_lang]["sample"]
             st.rerun()
 
     code_input = st.text_area(
         "Your code",
         key="code_box",
-        height=230,
+        height=235,
         label_visibility="collapsed",
-        placeholder="Paste buggy Python, C++, JavaScript, or Java code here...",
+        placeholder=f"Paste buggy {chosen_lang} code here...",
     )
 
 with tab_image:
@@ -175,42 +337,51 @@ if run:
     elif not code_input.strip() and not error_image:
         st.warning("Paste some code or upload an error screenshot first.")
     else:
-        with st.status("Reviewing your submission...", expanded=True) as status:
-            try:
-                st.write("Connecting to Gemini 3.5 Flash-Lite...")
-                client = genai.Client(api_key=api_key)
+        anim_slot = st.empty()
+        anim_slot.markdown(
+            f"""
+            <div class="analyze-stage">
+                <div class="analyze-dots"><span></span><span></span><span></span></div>
+                <div style="font-weight:700; font-size:1.05rem;">Scanning {chosen_lang} code in {tone} mode...</div>
+                <div style="font-size:0.86rem; color:#94A3B8; margin-top:0.2rem;">Inspecting syntax, logic bugs, and edge cases</div>
+                <div class="analyze-track"><div class="analyze-bar"></div></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        try:
+            client = genai.Client(api_key=api_key)
 
-                prompt = f"""
-                You are an expert software engineer reviewing a developer's buggy code or error screenshot.
-                Adopt this persona/tone: {tone}.
+            prompt = f"""
+            You are an expert software engineer reviewing a developer's buggy {chosen_lang} code or error screenshot.
+            Adopt this persona/tone: {tone}.
 
-                Format your response cleanly with these sections:
-                1. **Code Cleanliness Score:** Score out of 10 with a one-line verdict.
-                2. **The Roast:** Short, sharp, funny critique matching the requested tone.
-                3. **What Actually Broke:** Clear plain-English explanation of the root cause.
-                4. **Fixed Code:** Complete working version inside a fenced code block.
-                5. **Pro Tip:** One practical habit to prevent this bug next time.
-                """
+            Format your response cleanly with these sections:
+            1. **Code Cleanliness Score:** Score out of 10 with a one-line verdict.
+            2. **The Roast:** Short, sharp, funny critique matching the requested tone.
+            3. **What Actually Broke:** Clear plain-English explanation of the root cause.
+            4. **Fixed Code:** Complete working {chosen_lang} version inside a fenced code block.
+            5. **Pro Tip:** One practical habit to prevent this bug next time.
+            """
 
-                contents = [prompt]
-                if code_input.strip():
-                    contents.append(f"User code:\n```\n{code_input}\n```")
-                if error_image:
-                    contents.append(Image.open(error_image))
+            contents = [prompt]
+            if code_input.strip():
+                contents.append(f"User {chosen_lang} code:\n```\n{code_input}\n```")
+            if error_image:
+                contents.append(Image.open(error_image))
 
-                st.write(f"Generating review in {tone} mode...")
-                response = client.models.generate_content(
-                    model="gemini-3.5-flash-lite",
-                    contents=contents,
-                )
-                status.update(label="Review complete", state="complete", expanded=False)
+            response = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=contents,
+            )
+            anim_slot.empty()
 
-                with st.container(border=True):
-                    st.markdown(response.text)
+            with st.container(border=True):
+                st.markdown(response.text)
 
-            except Exception as e:
-                status.update(label="Request failed", state="error", expanded=False)
-                if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                    st.warning("The shared demo quota is busy right now. Wait a minute or enter your own key in API Key.")
-                else:
-                    st.error(f"Something went wrong: {e}")
+        except Exception as e:
+            anim_slot.empty()
+            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+                st.warning("The shared demo quota is busy right now. Wait a minute or enter your own key in API Key.")
+            else:
+                st.error(f"Something went wrong: {e}")
