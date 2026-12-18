@@ -677,12 +677,66 @@ st.markdown(
         -webkit-text-fill-color: #FDE047 !important;
     }
 
-    /* ---------- Results & Copy Code button ---------- */
+    /* ---------- Results & Fixed Code Block (dark terminal theme + high-contrast syntax colors) ---------- */
     .result-wrap { animation: revealResult 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .result-wrap [data-testid="stCode"],
+    .result-wrap [data-testid="stCode"] > div,
+    .result-wrap pre,
     [data-testid="stVerticalBlockBorderWrapper"] pre {
+        background: #0D1117 !important;
+        background-color: #0D1117 !important;
+        color: #E6EDF3 !important;
         border-radius: 12px !important;
-        border: 1px solid #312E81;
-        box-shadow: inset 0 0 24px rgba(99, 102, 241, 0.22);
+        border: 1px solid #30363D !important;
+        box-shadow: inset 0 0 24px rgba(14, 165, 233, 0.14) !important;
+    }
+    .result-wrap pre code,
+    .result-wrap pre code span,
+    [data-testid="stVerticalBlockBorderWrapper"] pre code,
+    [data-testid="stVerticalBlockBorderWrapper"] pre code span {
+        background: transparent !important;
+        color: #E6EDF3 !important;
+        -webkit-text-fill-color: #E6EDF3 !important;
+    }
+    .result-wrap pre code .token.comment,
+    .result-wrap pre code .token.prolog,
+    .result-wrap pre code .token.doctype,
+    .result-wrap pre code .token.cdata,
+    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.comment {
+        color: #8B949E !important;
+        -webkit-text-fill-color: #8B949E !important;
+        font-style: italic;
+    }
+    .result-wrap pre code .token.keyword,
+    .result-wrap pre code .token.operator,
+    .result-wrap pre code .token.boolean,
+    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.keyword {
+        color: #FF7B72 !important;
+        -webkit-text-fill-color: #FF7B72 !important;
+    }
+    .result-wrap pre code .token.function,
+    .result-wrap pre code .token.class-name,
+    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.function {
+        color: #D2A8FF !important;
+        -webkit-text-fill-color: #D2A8FF !important;
+    }
+    .result-wrap pre code .token.string,
+    .result-wrap pre code .token.char,
+    .result-wrap pre code .token.attr-value,
+    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.string {
+        color: #A5D6FF !important;
+        -webkit-text-fill-color: #A5D6FF !important;
+    }
+    .result-wrap pre code .token.number,
+    .result-wrap pre code .token.constant,
+    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.number {
+        color: #79C0FF !important;
+        -webkit-text-fill-color: #79C0FF !important;
+    }
+    .result-wrap pre code .token.punctuation,
+    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.punctuation {
+        color: #C9D1D9 !important;
+        -webkit-text-fill-color: #C9D1D9 !important;
     }
     [data-testid="stCodeCopyButton"],
     button[title="Copy to clipboard"],
