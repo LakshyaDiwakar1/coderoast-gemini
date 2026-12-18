@@ -12,6 +12,8 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+    @import url('https://googleapis.com');
+
     @keyframes panBackground {
         0% { background-position: 0px 0px, 0% 50%; }
         50% { background-position: 160px 110px, 100% 50%; }
@@ -61,29 +63,22 @@ st.markdown(
         box-shadow: 0 14px 36px rgba(15, 23, 42, 0.10);
     }
 
-    .lang-badge {
-        display: flex;
+    .brand-logo {
+        font-family: 'Space Mono', Consolas, monospace;
+        font-size: 1.85rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: #1E1B4B;
+        margin: 0 0 0.9rem 0;
+        display: inline-flex;
         align-items: center;
         gap: 0.55rem;
-        padding: 0.48rem 0.75rem;
-        background: #F8FAFC;
-        border: 1px solid #CBD5E1;
-        border-radius: 10px;
-        font-weight: 600;
-        color: #0F172A;
-        font-size: 0.92rem;
-        transition: transform 0.18s ease, border-color 0.18s ease;
+        transition: transform 0.18s ease, color 0.18s ease;
     }
 
-    .lang-badge:hover {
+    .brand-logo:hover {
         transform: translateY(-2px);
-        border-color: #4F46E5;
-    }
-
-    .lang-badge img {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
+        color: #4F46E5;
     }
 
     .analyze-stage {
@@ -172,19 +167,14 @@ st.markdown(
 )
 
 LANGUAGES = {
-    "Python": {
-        "logo": "https://jsdelivr.net",
-        "sample": """def calculate_average(numbers):
+    "Python": """def calculate_average(numbers):
     total = 0
     for i in range(len(numbers) + 1):
         total += numbers[i]
     return total / len(numbers)
 
 print(calculate_average([]))""",
-    },
-    "Java": {
-        "logo": "https://jsdelivr.net",
-        "sample": """public class Main {
+    "Java": """public class Main {
     public static void main(String[] args) {
         String name = null;
         if (name == "admin") {
@@ -192,10 +182,7 @@ print(calculate_average([]))""",
         }
     }
 }""",
-    },
-    "C": {
-        "logo": "https://jsdelivr.net",
-        "sample": """#include <stdio.h>
+    "C": """#include <stdio.h>
 
 int main() {
     int nums[3] = {10, 20, 30};
@@ -204,10 +191,7 @@ int main() {
     }
     return 0;
 }""",
-    },
-    "C++": {
-        "logo": "https://jsdelivr.net",
-        "sample": """#include <iostream>
+    "C++": """#include <iostream>
 using namespace std;
 
 int main() {
@@ -218,35 +202,22 @@ int main() {
     arr[3] = 10;
     for (int i = 0; i < 4; i++) cout << arr[i] << " ";
 }""",
-    },
-    "MySQL": {
-        "logo": "https://jsdelivr.net",
-        "sample": """SELECT department, COUNT(*)
+    "MySQL": """SELECT department, COUNT(*)
 FROM employees
 WHERE COUNT(*) > 5
 GROUP department;""",
-    },
-    "PostgreSQL": {
-        "logo": "https://jsdelivr.net",
-        "sample": """SELECT u.name, o.total
+    "PostgreSQL": """SELECT u.name, o.total
 FROM users u
 JOIN orders o ON u.id = o.user_id
 WHERE o.status = "paid"
 LIMIT 10 OFFSET -2;""",
-    },
-    "JavaScript": {
-        "logo": "https://jsdelivr.net",
-        "sample": """async function getUser(id) {
+    "JavaScript": """async function getUser(id) {
     const res = fetch("https://example.com" + id);
     const data = res.json();
     return data.name.toUpperCase();
 }
 console.log(getUser(1));""",
-    },
-    "Other": {
-        "logo": "https://jsdelivr.net",
-        "sample": """// Paste any language (Go, Rust, PHP, TypeScript, Bash, etc.)""",
-    },
+    "Other": """// Paste any language (Go, Rust, PHP, TypeScript, Bash, etc.)""",
 }
 
 TONE_OPTIONS = [
@@ -258,12 +229,14 @@ TONE_OPTIONS = [
 if "selected_lang" not in st.session_state:
     st.session_state.selected_lang = "Python"
 if "code_box" not in st.session_state:
-    st.session_state.code_box = LANGUAGES["Python"]["sample"]
+    st.session_state.code_box = LANGUAGES["Python"]
 
 try:
     default_key = st.secrets.get("GEMINI_API_KEY", "")
 except Exception:
     default_key = ""
+
+st.markdown('<div class="brand-logo">🛠️ CodeRoast &amp; Fixer</div>', unsafe_allow_html=True)
 
 top_left, top_right = st.columns([3, 1], vertical_alignment="bottom")
 
@@ -289,7 +262,7 @@ api_key = (user_key or default_key).strip()
 tab_code, tab_image = st.tabs(["💻 Paste Code", "🖼️ Error Screenshot"])
 
 with tab_code:
-    lang_col, badge_col, load_col = st.columns([2.2, 1.5, 1.1], vertical_alignment="bottom")
+    lang_col, load_col = st.columns([3, 1], vertical_alignment="bottom")
 
     with lang_col:
         chosen_lang = st.selectbox(
@@ -300,16 +273,9 @@ with tab_code:
         )
         st.session_state.selected_lang = chosen_lang
 
-    with badge_col:
-        logo_url = LANGUAGES[chosen_lang]["logo"]
-        st.markdown(
-            f'<div class="lang-badge"><img src="{logo_url}" alt="{chosen_lang} logo" /><span>{chosen_lang}</span></div>',
-            unsafe_allow_html=True,
-        )
-
     with load_col:
         if st.button("Load sample", use_container_width=True):
-            st.session_state.code_box = LANGUAGES[chosen_lang]["sample"]
+            st.session_state.code_box = LANGUAGES[chosen_lang]
             st.rerun()
 
     code_input = st.text_area(
