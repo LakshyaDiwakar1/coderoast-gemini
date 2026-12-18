@@ -562,7 +562,7 @@ st.markdown(
     [data-baseweb="tab-border"] { background: rgba(99, 102, 241, 0.22) !important; }
     [data-baseweb="tab-panel"] { animation: riseIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
-    /* ---------- Inputs ---------- */
+    /* ---------- Inputs & API Key Popover (dark background + crisp readable text) ---------- */
     .stTextArea textarea {
         font-family: 'Space Mono', Consolas, monospace !important;
         background: linear-gradient(180deg, #0B1026, #14123A) !important;
@@ -582,24 +582,46 @@ st.markdown(
 
     [data-baseweb="select"] > div,
     [data-baseweb="input"],
-    [data-baseweb="input"] > div {
+    [data-baseweb="input"] > div,
+    [data-testid="stTextInputRootElement"],
+    [data-testid="stTextInputRootElement"] > div {
         background: #0B1026 !important;
-        color: #E2E8F0 !important;
-        border-color: #312E81 !important;
+        color: #F8FAFC !important;
+        border-color: #4F46E5 !important;
         transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
+    }
+    [data-testid="stTextInput"] input,
+    [data-baseweb="input"] input {
+        background-color: #0B1026 !important;
+        color: #38BDF8 !important;
+        -webkit-text-fill-color: #38BDF8 !important;
+        caret-color: #FDE047 !important;
     }
     [data-baseweb="select"] > div:hover {
         border-color: #6366F1 !important;
         box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18) !important;
         transform: translateY(-1px);
     }
-    [data-baseweb="select"] svg, [data-baseweb="input"] svg { fill: #A5B4FC; }
+    [data-baseweb="select"] svg, [data-baseweb="input"] svg { fill: #A5B4FC !important; }
+    [data-baseweb="popover"],
+    [data-baseweb="popover"] > div,
     [data-baseweb="popover"] ul,
     [role="listbox"],
-    [data-testid="stPopoverBody"] {
+    [data-testid="stPopoverBody"],
+    [data-testid="stPopoverBody"] > div {
         background: #0B1026 !important;
-        border: 1px solid #312E81;
-        color: #E2E8F0 !important;
+        border-color: #4F46E5 !important;
+        color: #F8FAFC !important;
+    }
+    [data-testid="stPopoverBody"] [data-testid="stAlert"],
+    [data-testid="stPopoverBody"] [data-testid="stAlert"] > div {
+        background: #064E3B !important;
+        border: 1px solid #34D399 !important;
+    }
+    [data-testid="stPopoverBody"] [data-testid="stAlert"] p,
+    [data-testid="stPopoverBody"] [data-testid="stAlert"] span {
+        color: #ECFDF5 !important;
+        -webkit-text-fill-color: #ECFDF5 !important;
     }
     [role="option"] { color: #E2E8F0 !important; transition: background 0.15s ease !important; }
     [role="option"]:hover, [role="option"][aria-selected="true"] { background: rgba(79, 70, 229, 0.35) !important; }
@@ -618,32 +640,41 @@ st.markdown(
         box-shadow: 0 12px 30px rgba(56, 189, 248, 0.22);
     }
 
-    /* High-contrast cyan/amber text on mode selection buttons */
+    /* Mode selection buttons: dark fill + crisp cyan/yellow text on both active and unselected */
     [data-testid="stSegmentedControl"] button,
-    [data-testid="stSegmentedControl"] button p,
-    [data-testid="stSegmentedControl"] button span {
-        color: #38BDF8 !important;
-        font-weight: 700 !important;
-    }
-    [data-testid="stSegmentedControl"] button {
-        background: rgba(15, 23, 42, 0.85) !important;
-        border: 1px solid rgba(56, 189, 248, 0.45) !important;
+    [data-testid="stButtonGroup"] button {
+        background: #0F172A !important;
+        background-color: #0F172A !important;
+        border: 1px solid #38BDF8 !important;
         transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease !important;
+    }
+    [data-testid="stSegmentedControl"] button,
+    [data-testid="stSegmentedControl"] button *,
+    [data-testid="stButtonGroup"] button,
+    [data-testid="stButtonGroup"] button * {
+        color: #38BDF8 !important;
+        -webkit-text-fill-color: #38BDF8 !important;
+        font-weight: 700 !important;
     }
     [data-testid="stSegmentedControl"] button[aria-checked="true"],
     [data-testid="stSegmentedControl"] button[aria-pressed="true"],
-    [data-testid="stSegmentedControl"] button[kind="segmented_controlActive"] {
+    [data-testid="stSegmentedControl"] button[kind="segmented_controlActive"],
+    [data-testid="stButtonGroup"] button[aria-checked="true"],
+    [data-testid="stButtonGroup"] button[aria-pressed="true"] {
         background: linear-gradient(120deg, #4F46E5, #DB2777) !important;
         border-color: #FDE047 !important;
         box-shadow: 0 8px 22px rgba(124, 58, 237, 0.5) !important;
     }
-    [data-testid="stSegmentedControl"] button[aria-checked="true"] p,
-    [data-testid="stSegmentedControl"] button[aria-checked="true"] span,
-    [data-testid="stSegmentedControl"] button[aria-pressed="true"] p,
-    [data-testid="stSegmentedControl"] button[aria-pressed="true"] span,
-    [data-testid="stSegmentedControl"] button[kind="segmented_controlActive"] p,
-    [data-testid="stSegmentedControl"] button[kind="segmented_controlActive"] span {
+    [data-testid="stSegmentedControl"] button[aria-checked="true"],
+    [data-testid="stSegmentedControl"] button[aria-checked="true"] *,
+    [data-testid="stSegmentedControl"] button[aria-pressed="true"],
+    [data-testid="stSegmentedControl"] button[aria-pressed="true"] *,
+    [data-testid="stSegmentedControl"] button[kind="segmented_controlActive"],
+    [data-testid="stSegmentedControl"] button[kind="segmented_controlActive"] *,
+    [data-testid="stButtonGroup"] button[aria-checked="true"] *,
+    [data-testid="stButtonGroup"] button[aria-pressed="true"] * {
         color: #FDE047 !important;
+        -webkit-text-fill-color: #FDE047 !important;
     }
 
     /* ---------- Results & Copy Code button ---------- */
