@@ -10,13 +10,26 @@ st.subheader("Paste buggy code or drop a terminal error screenshot—get an hone
 if "sample_code" not in st.session_state:
     st.session_state.sample_code = ""
 
+try:
+    default_key = st.secrets.get("GEMINI_API_KEY", "")
+except Exception:
+    default_key = ""
+
 with st.sidebar:
     st.header("⚙️ Settings")
-    api_key = st.text_input("Gemini API Key", type="password", help="Get yours free at https://google.com")
+    user_api_key = st.text_input(
+        "Optional: Use Your Own Gemini API Key",
+        type="password",
+        help="Leave blank to use the built-in demo key, or get a free key at https://google.com",
+    )
+    api_key = (user_api_key or default_key).strip()
+    if default_key and not user_api_key:
+        st.success("Built-in demo key active — ready to test!")
+
     roast_level = st.select_slider(
         "Roast Intensity",
         options=["Polite Mentor 😊", "Honest Senior Dev 🧐", "Gordon Ramsay Mode 🤬"],
-        value="Gordon Ramsay Mode 🤬"
+        value="Gordon Ramsay Mode 🤬",
     )
     st.markdown("---")
     if st.button("🧪 Load Sample Buggy Code", use_container_width=True):
@@ -28,7 +41,8 @@ with st.sidebar:
 
 print(calculate_average([]))"""
     st.markdown("---")
-    st.caption("Built with Google Gemini 2.5 Flash for MLH Hack Day")
+    st.caption("Do not paste passwords or private company code.")
+    st.caption("Built with Google Gemini 3.5 Flash-Lite for MLH Hack Day")
 
 col1, col2 = st.columns(2)
 
@@ -37,13 +51,13 @@ with col1:
         "1. Paste your buggy code:",
         value=st.session_state.sample_code,
         height=230,
-        placeholder="Paste broken Python, JavaScript, C++, or Java code here..."
+        placeholder="Paste broken Python, JavaScript, C++, or Java code here...",
     )
 
 with col2:
     error_image = st.file_uploader(
         "2. Or upload a screenshot of your terminal error:",
-        type=["png", "jpg", "jpeg"]
+        type=["png", "jpg", "jpeg"],
     )
     if error_image:
         img = Image.open(error_image)
@@ -79,11 +93,14 @@ if st.button("Roast & Fix My Code 🚀", type="primary", use_container_width=Tru
 
                 response = client.models.generate_content(
                     model="gemini-3.5-flash-lite",
-                    contents=contents
+                    contents=contents,
                 )
 
                 st.markdown("---")
                 st.markdown(response.text)
 
             except Exception as e:
-                st.error(f"Something went wrong: {e}")
+                if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+                    st.warning("The shared demo quota is busy right now. Wait a minute or paste your own free Gemini API key in the sidebar.")
+                else:
+                    st.error(f"Something went wrong: {e}")
