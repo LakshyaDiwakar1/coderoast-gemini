@@ -9,6 +9,69 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+# Animated code-symbol & grid SVG background + subtle hover effects
+st.markdown(
+    """
+    <style>
+    @keyframes driftCodeBg {
+        0% { background-position: 0px 0px, 0% 50%; }
+        50% { background-position: 120px 80px, 100% 50%; }
+        100% { background-position: 240px 160px, 0% 50%; }
+    }
+
+    .stApp {
+        background-color: #F8FAFC;
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='240' height='160' viewBox='0 0 240 160'%3E%3Cg fill='none' stroke='%234F46E5' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M0 80H240M120 0V160'/%3E%3C/g%3E%3Cg fill='%234F46E5' fill-opacity='0.14' font-family='monospace' font-size='14'%3E%3Ctext x='18' y='34'%3E%7B %7D%3C/text%3E%3Ctext x='138' y='46'%3E&lt;/&gt;%3C/text%3E%3Ctext x='46' y='118'%3Eif (err)%3C/text%3E%3Ctext x='152' y='132'%3Efix()%3B%3C/text%3E%3C/g%3E%3C/svg%3E"),
+            linear-gradient(120deg, rgba(248, 250, 252, 0.92), rgba(224, 231, 255, 0.55), rgba(248, 250, 252, 0.92));
+        background-size: 240px 160px, 220% 220%;
+        animation: driftCodeBg 22s linear infinite;
+    }
+
+    .block-container {
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(6px);
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        padding: 2rem 2rem 1.75rem 2rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    button {
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+    }
+
+    button:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.18) !important;
+    }
+
+    button[data-baseweb="tab"] {
+        transition: color 0.18s ease, background-color 0.18s ease !important;
+        border-radius: 8px 8px 0 0 !important;
+    }
+
+    button[data-baseweb="tab"]:hover {
+        background-color: #EEF2FF !important;
+        color: #4F46E5 !important;
+    }
+
+    .stTextArea textarea {
+        transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    .stTextArea textarea:hover,
+    .stTextArea textarea:focus {
+        border-color: #4F46E5 !important;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 SAMPLES = {
     "Python (loop + zero division)": """def calculate_average(numbers):
     total = 0
@@ -36,6 +99,12 @@ int main() {
 console.log(getUser(1));""",
 }
 
+TONE_OPTIONS = [
+    "😊 Polite Mentor",
+    "🧐 Senior Dev",
+    "🤬 Gordon Ramsay",
+]
+
 if "code_box" not in st.session_state:
     st.session_state.code_box = SAMPLES["Python (loop + zero division)"]
 
@@ -53,12 +122,12 @@ top_left, top_right = st.columns([3, 1], vertical_alignment="bottom")
 with top_left:
     tone = st.segmented_control(
         "Feedback tone",
-        options=["Polite Mentor", "Senior Dev", "Gordon Ramsay"],
-        default="Senior Dev",
-    ) or "Senior Dev"
+        options=TONE_OPTIONS,
+        default="🧐 Senior Dev",
+    ) or "🧐 Senior Dev"
 
 with top_right:
-    with st.popover("API Key", use_container_width=True):
+    with st.popover("🔑 API Key", use_container_width=True):
         user_key = st.text_input(
             "Custom Gemini API key",
             type="password",
@@ -69,8 +138,8 @@ with top_right:
 
 api_key = (user_key or default_key).strip()
 
-# Native tabs instead of stacked scroll banners or side-by-side clutter
-tab_code, tab_image = st.tabs(["Paste Code", "Error Screenshot"])
+# Native tabs for code paste and screenshot upload
+tab_code, tab_image = st.tabs(["💻 Paste Code", "🖼️ Error Screenshot"])
 
 with tab_code:
     sample_col, load_col = st.columns([3, 1], vertical_alignment="bottom")
@@ -97,7 +166,7 @@ with tab_image:
     if error_image:
         st.image(Image.open(error_image), use_container_width=True)
 
-run = st.button("Analyze & Fix", type="primary", use_container_width=True)
+run = st.button("🚀 Analyze & Fix", type="primary", use_container_width=True)
 st.caption("Do not paste passwords or private company code. Powered by Gemini 3.5 Flash-Lite.")
 
 if run:
