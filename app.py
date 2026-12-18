@@ -184,7 +184,7 @@ st.markdown(
     [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: #7C86B2 !important; }
     .stApp h1, .stApp h2, .stApp h3, .stApp h4 { color: #F8FAFC; }
     .stApp a { color: #38BDF8; }
-    .stApp code { color: #F472B6; background: rgba(99, 102, 241, 0.16); border-radius: 6px; }
+    .stApp code { color: #1E1B4B; background: #E0E7FF; border-radius: 6px; padding: 0.08rem 0.32rem; }
 
     /* ---------- Background layer: aurora, floating glyphs, synthwave floor ---------- */
     .bg-layer {
@@ -677,66 +677,68 @@ st.markdown(
         -webkit-text-fill-color: #FDE047 !important;
     }
 
-    /* ---------- Results & Fixed Code Block (dark terminal theme + high-contrast syntax colors) ---------- */
+    /* ---------- Fixed Code Output Block (soft ice-blue background + deep dark fonts) ---------- */
     .result-wrap { animation: revealResult 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-    .result-wrap [data-testid="stCode"],
-    .result-wrap [data-testid="stCode"] > div,
-    .result-wrap pre,
+    [data-testid="stCode"],
+    [data-testid="stCode"] > div,
+    [data-testid="stCode"] pre,
+    pre,
     [data-testid="stVerticalBlockBorderWrapper"] pre {
-        background: #0D1117 !important;
-        background-color: #0D1117 !important;
-        color: #E6EDF3 !important;
+        background: #E8F0FE !important;
+        background-color: #E8F0FE !important;
+        color: #1E1B4B !important;
         border-radius: 12px !important;
-        border: 1px solid #30363D !important;
-        box-shadow: inset 0 0 24px rgba(14, 165, 233, 0.14) !important;
+        border: 1.5px solid #93C5FD !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
     }
-    .result-wrap pre code,
-    .result-wrap pre code span,
+    [data-testid="stCode"] code,
+    [data-testid="stCode"] code *,
+    pre code,
+    pre code *,
     [data-testid="stVerticalBlockBorderWrapper"] pre code,
-    [data-testid="stVerticalBlockBorderWrapper"] pre code span {
+    [data-testid="stVerticalBlockBorderWrapper"] pre code * {
         background: transparent !important;
-        color: #E6EDF3 !important;
-        -webkit-text-fill-color: #E6EDF3 !important;
+        background-color: transparent !important;
+        color: #1E1B4B !important;
+        -webkit-text-fill-color: #1E1B4B !important;
+        text-shadow: none !important;
     }
-    .result-wrap pre code .token.comment,
-    .result-wrap pre code .token.prolog,
-    .result-wrap pre code .token.doctype,
-    .result-wrap pre code .token.cdata,
-    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.comment {
-        color: #8B949E !important;
-        -webkit-text-fill-color: #8B949E !important;
+    pre code .token.comment,
+    pre code .token.prolog,
+    pre code .token.doctype,
+    pre code .token.cdata {
+        color: #334155 !important;
+        -webkit-text-fill-color: #334155 !important;
         font-style: italic;
     }
-    .result-wrap pre code .token.keyword,
-    .result-wrap pre code .token.operator,
-    .result-wrap pre code .token.boolean,
-    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.keyword {
-        color: #FF7B72 !important;
-        -webkit-text-fill-color: #FF7B72 !important;
+    pre code .token.keyword,
+    pre code .token.operator,
+    pre code .token.boolean {
+        color: #4C1D95 !important;
+        -webkit-text-fill-color: #4C1D95 !important;
+        font-weight: 700 !important;
     }
-    .result-wrap pre code .token.function,
-    .result-wrap pre code .token.class-name,
-    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.function {
-        color: #D2A8FF !important;
-        -webkit-text-fill-color: #D2A8FF !important;
+    pre code .token.function,
+    pre code .token.class-name {
+        color: #1E3A8A !important;
+        -webkit-text-fill-color: #1E3A8A !important;
+        font-weight: 700 !important;
     }
-    .result-wrap pre code .token.string,
-    .result-wrap pre code .token.char,
-    .result-wrap pre code .token.attr-value,
-    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.string {
-        color: #A5D6FF !important;
-        -webkit-text-fill-color: #A5D6FF !important;
+    pre code .token.string,
+    pre code .token.char,
+    pre code .token.attr-value {
+        color: #831843 !important;
+        -webkit-text-fill-color: #831843 !important;
     }
-    .result-wrap pre code .token.number,
-    .result-wrap pre code .token.constant,
-    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.number {
-        color: #79C0FF !important;
-        -webkit-text-fill-color: #79C0FF !important;
+    pre code .token.number,
+    pre code .token.constant {
+        color: #312E81 !important;
+        -webkit-text-fill-color: #312E81 !important;
+        font-weight: 600 !important;
     }
-    .result-wrap pre code .token.punctuation,
-    [data-testid="stVerticalBlockBorderWrapper"] pre code .token.punctuation {
-        color: #C9D1D9 !important;
-        -webkit-text-fill-color: #C9D1D9 !important;
+    pre code .token.punctuation {
+        color: #1E293B !important;
+        -webkit-text-fill-color: #1E293B !important;
     }
     [data-testid="stCodeCopyButton"],
     button[title="Copy to clipboard"],
