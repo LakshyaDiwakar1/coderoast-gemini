@@ -150,7 +150,21 @@ st.markdown(
         height: 0 !important;
     }
 
-    /* ---------- Dark base + animated code-editor & circuit background ---------- */
+    /* ---------- Full-viewport dark base + animated code-editor & circuit background ---------- */
+    html,
+    body,
+    #root,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    section.main,
+    .stApp {
+        width: 100% !important;
+        min-width: 100vw !important;
+        min-height: 100vh !important;
+        margin: 0 !important;
+        overflow-x: hidden !important;
+    }
+
     .stApp {
         color: #E2E8F0;
         background-color: #060A18;
@@ -176,6 +190,8 @@ st.markdown(
     .bg-layer {
         position: fixed;
         inset: 0;
+        width: 100vw;
+        height: 100vh;
         pointer-events: none;
         z-index: 0;
         overflow: hidden;
@@ -234,15 +250,17 @@ st.markdown(
     .glyph.g7 { left: 79%; font-size: 2rem;   animation-duration: 21s; animation-delay: 5s; color: #38BDF8; }
     .glyph.g8 { left: 90%; font-size: 1.4rem; animation-duration: 26s; animation-delay: 10s; }
 
-    /* ---------- Page container: wide, no card, panels do the work ---------- */
-    .block-container {
+    /* ---------- Page container: edge-to-edge full width ---------- */
+    .block-container,
+    [data-testid="stMainBlockContainer"] {
         position: relative;
         z-index: 1;
-        max-width: 1240px !important;
+        width: 100% !important;
+        max-width: 100% !important;
         background: transparent;
         border: none;
         box-shadow: none;
-        padding: 1.4rem 1.6rem 2rem 1.6rem !important;
+        padding: 1.4rem 2.2rem 2rem 2.2rem !important;
         margin-top: 0.4rem;
         animation: riseIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
@@ -600,27 +618,63 @@ st.markdown(
         box-shadow: 0 12px 30px rgba(56, 189, 248, 0.22);
     }
 
+    /* High-contrast cyan/amber text on mode selection buttons */
+    [data-testid="stSegmentedControl"] button,
+    [data-testid="stSegmentedControl"] button p,
+    [data-testid="stSegmentedControl"] button span {
+        color: #38BDF8 !important;
+        font-weight: 700 !important;
+    }
     [data-testid="stSegmentedControl"] button {
-        color: #C7D2FE !important;
-        background: rgba(30, 27, 75, 0.55) !important;
-        border: 1px solid rgba(129, 140, 248, 0.35) !important;
+        background: rgba(15, 23, 42, 0.85) !important;
+        border: 1px solid rgba(56, 189, 248, 0.45) !important;
         transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease !important;
     }
     [data-testid="stSegmentedControl"] button[aria-checked="true"],
     [data-testid="stSegmentedControl"] button[aria-pressed="true"],
     [data-testid="stSegmentedControl"] button[kind="segmented_controlActive"] {
         background: linear-gradient(120deg, #4F46E5, #DB2777) !important;
-        color: #FFFFFF !important;
-        border-color: transparent !important;
+        border-color: #FDE047 !important;
         box-shadow: 0 8px 22px rgba(124, 58, 237, 0.5) !important;
     }
+    [data-testid="stSegmentedControl"] button[aria-checked="true"] p,
+    [data-testid="stSegmentedControl"] button[aria-checked="true"] span,
+    [data-testid="stSegmentedControl"] button[aria-pressed="true"] p,
+    [data-testid="stSegmentedControl"] button[aria-pressed="true"] span,
+    [data-testid="stSegmentedControl"] button[kind="segmented_controlActive"] p,
+    [data-testid="stSegmentedControl"] button[kind="segmented_controlActive"] span {
+        color: #FDE047 !important;
+    }
 
-    /* ---------- Results ---------- */
+    /* ---------- Results & Copy Code button ---------- */
     .result-wrap { animation: revealResult 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
     [data-testid="stVerticalBlockBorderWrapper"] pre {
         border-radius: 12px !important;
         border: 1px solid #312E81;
         box-shadow: inset 0 0 24px rgba(99, 102, 241, 0.22);
+    }
+    [data-testid="stCodeCopyButton"],
+    button[title="Copy to clipboard"],
+    button[aria-label="Copy to clipboard"] {
+        background: linear-gradient(120deg, #06B6D4, #4F46E5) !important;
+        color: #060A18 !important;
+        border: 1px solid #67E8F9 !important;
+        border-radius: 8px !important;
+        opacity: 1 !important;
+        box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4) !important;
+    }
+    [data-testid="stCodeCopyButton"] svg,
+    button[title="Copy to clipboard"] svg,
+    button[aria-label="Copy to clipboard"] svg {
+        fill: #060A18 !important;
+        stroke: #060A18 !important;
+        color: #060A18 !important;
+    }
+    [data-testid="stCodeCopyButton"]:hover,
+    button[title="Copy to clipboard"]:hover,
+    button[aria-label="Copy to clipboard"]:hover {
+        background: linear-gradient(120deg, #FDE047, #38BDF8) !important;
+        border-color: #FDE047 !important;
     }
     [data-testid="stAlert"] {
         border-radius: 12px !important;
@@ -635,7 +689,8 @@ st.markdown(
     :focus-visible { outline: 2px solid #38BDF8; outline-offset: 2px; }
 
     @media (max-width: 760px) {
-        .block-container { padding: 1rem 0.8rem 1.4rem 0.8rem !important; }
+        .block-container,
+        [data-testid="stMainBlockContainer"] { padding: 1rem 0.8rem 1.4rem 0.8rem !important; }
         .glyph { display: none; }
         .brand-tag { font-size: 0.95rem; }
     }
