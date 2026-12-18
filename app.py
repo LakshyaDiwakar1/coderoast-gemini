@@ -1,3 +1,4 @@
+import time
 import streamlit as st
 from google import genai
 from PIL import Image
@@ -893,10 +894,30 @@ with right_col:
                 if error_image:
                     contents.append(Image.open(error_image))
 
-                response = client.models.generate_content(
-                    model="gemini-3.5-flash-lite",
-                    contents=contents,
-                )
+                models_to_try = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash"]
+                response = None
+                last_err = None
+
+                for model_name in models_to_try:
+                    for attempt in range(2):
+                        try:
+                            response = client.models.generate_content(
+                                model=model_name,
+                                contents=contents,
+                            )
+                            break
+                        except Exception as err:
+                            last_err = err
+                            if "503" in str(err) or "UNAVAILABLE" in str(err):
+                                time.sleep(1.2)
+                            else:
+                                raise
+                    if response is not None:
+                        break
+
+                if response is None:
+                    raise last_err
+
                 anim_slot.empty()
 
                 st.markdown('<div class="result-wrap">', unsafe_allow_html=True)
@@ -907,5 +928,7 @@ with right_col:
                 anim_slot.empty()
                 if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
                     st.warning("The shared demo quota is busy right now. Wait a minute or enter your own key in API Key.")
+                elif "503" in str(e) or "UNAVAILABLE" in str(e):
+                    st.warning("Gemini servers are having a brief traffic spike right now. Click Analyze & Fix again in a few seconds.")
                 else:
                     st.error(f"Something went wrong: {e}")
